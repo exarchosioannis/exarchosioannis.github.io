@@ -4,8 +4,22 @@
 <meta name="description" content="Software engineer from Greece exploring robot learning and space robotics. LunarSim-PG, rover perception research and a few photographs from the trail.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
 <script>try{if(localStorage.theme==='light')document.documentElement.className='light'}catch{}</script>
-<script defer src="main.js"></script></head><body>
-<header><a href="#home" aria-label="Ioannis Exarchos home"><img width="42" height="42" src="e.svg" alt="E"></a>
+<script defer src="main.js"></script><link rel="stylesheet" href="orbital.css">
+<script>
+if((!location.hash||location.hash==='#home')&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+ const page=document.documentElement;
+ page.dataset.launch='waiting';
+ setTimeout(()=>{if(!document.hidden&&page.dataset.launch==='waiting')delete page.dataset.launch},3500);
+}
+</script>
+<script defer src="orbital.js"></script></head><body>
+<header><a href="#home" aria-label="Ioannis Exarchos home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-435 -435 870 870">
+<title>Exarchos</title>
+<rect x="-435" y="-435" width="870" height="870" rx="160" fill="#060911"/>
+<ellipse rx="450" ry="115" transform="rotate(-30)" fill="none" stroke="#bce3ff" stroke-width="12"/>
+<circle class="satellite" cx="310" cy="-253" r="23" fill="#7dc4ff"/>
+<path fill="white" d="M-255-170H255v76h-510zM-255-38H23v76h-278zM-255 94H255v76h-510z"/>
+</svg></a>
 <button id="menu" aria-expanded="false" aria-controls="sections">Menu ☰</button><nav id="sections"><a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#photos">Photos</a></nav>
 <button id="theme" aria-label="Toggle light and dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></header>
 <main>

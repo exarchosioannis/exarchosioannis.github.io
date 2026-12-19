@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop preview · Ioannis Exarchos</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03060a;color:#c5d6e8;font:14px system-ui;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px}button,a{color:#aad0ff;background:none;border:none;text-decoration:none;font:inherit;cursor:pointer}button{padding:9px 16px;border-radius:20px;background:#a1c8ff;color:#090c12;font-weight:bold}
+main{position:relative;overflow:hidden;flex:1}
+iframe{position:absolute;top:50%;left:50%;border:0;transform-origin:top left;width:1366px;height:850px}
+p{text-align:center;margin:0 12px 12px}@media(orientation:landscape){p{display:none}}
+</style></head>
+<body><header>Desktop · 1366 × 850 <button>↻ Replay</button><a href="./">Live site ↗</a></header>
+<main><iframe title="Desktop layout of Ioannis Exarchos" width="1366" height="850"></iframe></main>
+<p>Turn your phone sideways for a larger preview.</p>
+<script>
+const frame=document.querySelector('iframe'),box=document.querySelector('main');
+function fit(){
+ const k=Math.min(box.clientWidth/1366,box.clientHeight/850,1);
+ frame.style.transform='scale('+k+') translate(-50%,-50%)';
+}
+function replay(){fit();frame.src='./?desktop-preview='+Date.now()}
+new ResizeObserver(fit).observe(box);
+document.querySelector('button').onclick=replay;replay();
+</script></body></html>
