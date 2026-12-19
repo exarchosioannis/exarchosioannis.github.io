@@ -22,24 +22,36 @@ header>a svg{display:block;width:42px;height:42px}
 }
 @keyframes labelIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- html[data-launch] header>a{animation:markIn .42s ease-out both}
- html[data-launch] #theme svg{animation:markIn .45s 1.55s both}
- html[data-launch] header .satellite{opacity:0}
- html[data-launch] h1 span:first-child{animation-delay:.45s}
- html[data-launch] h1 span+span{animation-delay:.62s}
- html[data-launch] .rule{animation-delay:.82s}
- html[data-launch] .intro p{animation-delay:1s}
- html[data-launch] .links a{animation-delay:1.28s}
- html[data-launch] .links a:nth-child(2){animation-delay:1.36s}
- html[data-launch] .links a:nth-child(3){animation-delay:1.44s}
- html[data-launch] .links a:nth-child(4){animation-delay:1.52s}
- html[data-launch] .scroll{animation-delay:1.65s}
- @media(max-width:760px){html[data-launch] #menu{animation:islandIn .6s 1.6s both}}
+ html[data-launch] header>a,html[data-launch] #theme svg{animation:markIn .42s 1.94s both}
+ html[data-launch] h1 span{animation:wordRise .78s cubic-bezier(.16,.76,.22,1) .48s both}
+ html[data-launch] h1 span+span{animation-delay:.69s}
+ html[data-launch] .rule{position:relative;background:none;animation:none}
+ html[data-launch] .rule::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:expand .68s .28s both}
+ html[data-launch] .rule::before{animation:beacon 1.67s both}
+ html[data-launch="waiting"] .rule::before,html[data-launch="waiting"] .rule::after{animation-play-state:paused}
+ html[data-launch] .intro p{animation-delay:1.26s}
+ html[data-launch] .links a{animation-delay:1.42s}
+ html[data-launch] .links a:nth-child(2){animation-delay:1.5s}
+ html[data-launch] .links a:nth-child(3){animation-delay:1.58s}
+ html[data-launch] .links a:nth-child(4){animation-delay:1.66s}
+ html[data-launch] .scroll{animation-delay:1.86s}
+ @media(max-width:760px){html[data-launch] #menu{animation:islandIn .55s 1.95s both}}
  @media(min-width:761px){
-  html[data-launch] nav{animation:islandIn .6s 1.6s both}
-  html[data-launch] nav a{animation:labelIn .23s 1.95s both}
+  html[data-launch] nav{animation:islandIn .55s 1.95s both}
+  html[data-launch] nav a{animation:labelIn .23s 2.25s both}
  }
  html[data-launch="waiting"] header *,html[data-launch="waiting"] #home *{animation-play-state:paused!important}
  .spark{position:absolute;top:0;left:0;pointer-events:none;width:6px;height:6px;border-radius:50%;background:#83c6ff;box-shadow:0 0 8px #65aeff;opacity:0}
 }
 header .spark{pointer-events:none}
+
+@keyframes wordRise{
+ from{transform:translateY(100%);clip-path:inset(-12% -12% 100%);opacity:0}
+ 48%{opacity:1}
+ to{transform:translateY(0);clip-path:inset(-12%);opacity:1}
+}
+@keyframes beacon{
+ 0%{opacity:0;transform:translateY(-3px) rotate(45deg) scale(.25)}
+ 21%,85%{opacity:1;transform:translateY(-3px) rotate(45deg) scale(1.35);box-shadow:0 0 12px 3px var(--blue)}
+ 50%,100%{opacity:1;transform:translateY(-3px) rotate(45deg);box-shadow:0 0 5px transparent}
+}
