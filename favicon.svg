@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-435 -435 870 870">
+<title>Exarchos</title>
+<rect x="-435" y="-435" width="870" height="870" rx="160" fill="#060911"/>
+<ellipse rx="450" ry="115" transform="rotate(-30)" fill="none" stroke="#bce3ff" stroke-width="24"/>
+<circle cx="310" cy="-253" r="35" fill="#7dc4ff"/>
+<path fill="white" d="M-255-170H255v76h-510zM-255-38H23v76h-278zM-255 94H255v76h-510z"/>
+</svg>
